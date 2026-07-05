@@ -1413,7 +1413,9 @@
 					value={Math.round(parseFloat(widget.style?.opacity ?? '1') * 100)}
 					oninput={(e) => {
 						const pct = parseInt((e.target as HTMLInputElement).value);
-						if (pct >= 100) clearStyle('opacity');
+						// Auch 100 % explizit speichern, damit die Karte voll deckend wird,
+						// selbst wenn die Theme-Kartenfarbe einen Alpha-Kanal hat
+						if (pct >= 100) setStyle('opacity', '1');
 						else setStyle('opacity', (pct / 100).toFixed(2));
 					}}
 				/>

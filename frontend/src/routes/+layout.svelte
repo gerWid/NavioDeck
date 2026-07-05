@@ -14,7 +14,7 @@
 
 		if (mode === 'light') {
 			r.style.setProperty('--bg-color', '#f0f2f5');
-			r.style.setProperty('--card-color', 'rgba(255,255,255,0.95)');
+			r.style.setProperty('--card-color', '#ffffff');
 			r.style.setProperty('--text', '#1a1a1a');
 			r.style.setProperty('--text-muted', 'rgba(26,26,26,0.5)');
 			r.style.setProperty('--surface', '#ffffff');
@@ -27,10 +27,10 @@
 		} else if (mode === 'custom') {
 			// User's configured theme colours from dashboard.yaml
 			r.style.setProperty('--bg-color', theme.background_color || '#111111');
-			r.style.setProperty('--card-color', theme.card_color || 'rgba(28,28,28,0.97)');
+			r.style.setProperty('--card-color', theme.card_color || '#1c1c1c');
 			r.style.setProperty('--text', theme.text_color || '#e8eaed');
 			r.style.setProperty('--text-muted', 'rgba(241,245,249,0.55)');
-			r.style.setProperty('--surface', theme.card_color || 'rgba(28,28,28,0.97)');
+			r.style.setProperty('--surface', theme.card_color || '#1c1c1c');
 			r.style.setProperty('--surface-raised', theme.background_color || '#111111');
 			r.style.setProperty('--bar-bg', 'rgba(0,0,0,0.35)');
 			r.style.setProperty('--bar-bg-active', 'rgba(0,0,0,0.55)');
@@ -40,7 +40,7 @@
 		} else {
 			// True dark: black/charcoal tones
 			r.style.setProperty('--bg-color', '#111111');
-			r.style.setProperty('--card-color', 'rgba(28,28,28,0.97)');
+			r.style.setProperty('--card-color', '#1c1c1c');
 			r.style.setProperty('--text', '#e8eaed');
 			r.style.setProperty('--text-muted', 'rgba(232,234,237,0.5)');
 			r.style.setProperty('--surface', '#1c1c1c');
@@ -60,7 +60,8 @@
 		r.setAttribute('data-theme', mode);
 
 		const body = document.body;
-		if (theme.background_image && mode === 'custom') {
+		// Wallpaper gilt in allen Farbmodi — Dark/Light setzen nur die Farb-Presets
+		if (theme.background_image) {
 			body.style.backgroundImage = `url('${theme.background_image}')`;
 			body.style.backgroundSize = 'cover';
 			body.style.backgroundPosition = 'center';

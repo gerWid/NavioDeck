@@ -7,7 +7,7 @@
 		dashboard.config?.theme ?? {
 			background_image: '',
 			background_color: '#111111',
-			card_color: 'rgba(28,28,28,0.97)',
+			card_color: '#1c1c1c',
 			primary_color: '#818cf8',
 			accent_color: '#fb923c',
 			text_color: '#e8eaed',
@@ -65,7 +65,7 @@
 	const DEFAULT_THEME: Theme = {
 		background_image: '',
 		background_color: '#111111',
-		card_color: 'rgba(28,28,28,0.97)',
+		card_color: '#1c1c1c',
 		primary_color: '#818cf8',
 		accent_color: '#fb923c',
 		text_color: '#e8eaed',

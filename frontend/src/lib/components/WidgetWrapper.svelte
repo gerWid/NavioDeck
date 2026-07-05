@@ -19,14 +19,22 @@
 
 	function buildCardStyle(s?: WidgetStyle): string {
 		const parts: string[] = ['position:relative'];
-		if (s?.background_color) parts.push(`background-color:${s.background_color}`);
+		// Deckkraft steuert die Alpha-Komponente der Kartenhintergrundfarbe absolut:
+		// 100 % ist voll deckend, auch wenn die Theme-Kartenfarbe selbst einen
+		// Alpha-Kanal hat (z. B. rgba(30,41,59,0.85)); Inhalt bleibt lesbar.
+		if (s?.opacity) {
+			const op = Math.min(1, Math.max(0, parseFloat(s.opacity) || 0));
+			const base = s.background_color || 'var(--card-color)';
+			parts.push(`background-color:rgb(from ${base} r g b / ${op})`);
+		} else if (s?.background_color) {
+			parts.push(`background-color:${s.background_color}`);
+		}
 		if (s?.background_image) {
 			parts.push(`background-image:url('${s.background_image}')`);
 			parts.push('background-size:cover');
 			parts.push('background-position:center');
 		}
 		if (s?.border_color) parts.push(`border-color:${s.border_color}`);
-		if (s?.opacity)       parts.push(`opacity:${s.opacity}`);
 		return parts.join(';');
 	}
 
