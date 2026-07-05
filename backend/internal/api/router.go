@@ -45,8 +45,10 @@ func NewRouter(store *config.Store, hub *ws.Hub, dataDir string, password string
 		return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 			if req.Method == "POST" || req.Method == "PUT" || req.Method == "DELETE" {
 				ct := req.Header.Get("Content-Type")
-				// Skip validation for files upload endpoints or check for multipart
-				isUpload := strings.HasPrefix(req.URL.Path, "/api/wallpapers") || strings.HasPrefix(req.URL.Path, "/api/icons")
+				// Multipart nur beim Upload (POST) verlangen — DELETE auf diese Pfade
+				// hat keinen Body und kommt vom Frontend mit application/json
+				isUpload := req.Method == "POST" &&
+					(strings.HasPrefix(req.URL.Path, "/api/wallpapers") || strings.HasPrefix(req.URL.Path, "/api/icons"))
 				if isUpload {
 					if !strings.HasPrefix(ct, "multipart/form-data") {
 						http.Error(w, "invalid content type for upload", http.StatusBadRequest)

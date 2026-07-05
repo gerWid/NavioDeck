@@ -19,16 +19,12 @@
 
 	function buildCardStyle(s?: WidgetStyle): string {
 		const parts: string[] = ['position:relative'];
-		// Deckkraft steuert die Alpha-Komponente der Kartenhintergrundfarbe absolut:
-		// 100 % ist voll deckend, auch wenn die Theme-Kartenfarbe selbst einen
-		// Alpha-Kanal hat (z. B. rgba(30,41,59,0.85)); Inhalt bleibt lesbar.
-		if (s?.opacity) {
-			const op = Math.min(1, Math.max(0, parseFloat(s.opacity) || 0));
-			const base = s.background_color || 'var(--card-color)';
-			parts.push(`background-color:rgb(from ${base} r g b / ${op})`);
-		} else if (s?.background_color) {
-			parts.push(`background-color:${s.background_color}`);
-		}
+		// Die Deckkraft ist die einzige Quelle für die Hintergrund-Alpha der Karte:
+		// ohne expliziten Wert gilt 1 (voll deckend), auch wenn die Theme-Kartenfarbe
+		// selbst einen Alpha-Kanal hat (z. B. rgba(30,41,59,0.85)); Inhalt bleibt lesbar.
+		const op = s?.opacity ? Math.min(1, Math.max(0, parseFloat(s.opacity) || 0)) : 1;
+		const baseBg = s?.background_color || 'var(--card-color)';
+		parts.push(`background-color:rgb(from ${baseBg} r g b / ${op})`);
 		if (s?.background_image) {
 			parts.push(`background-image:url('${s.background_image}')`);
 			parts.push('background-size:cover');

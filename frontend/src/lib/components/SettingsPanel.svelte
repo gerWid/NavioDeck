@@ -279,12 +279,6 @@
 		transform: translateX(18px);
 	}
 
-	input[type="range"] {
-		padding: 0;
-		height: 4px;
-		accent-color: var(--primary);
-	}
-
 	.panel-footer {
 		padding: 16px 24px;
 		border-top: 1px solid rgba(255,255,255,0.07);
