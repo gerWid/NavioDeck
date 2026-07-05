@@ -176,7 +176,9 @@
 
 				<div class="form-group">
 					<label for="settings-border-radius">Eckenradius: {theme.border_radius}px</label>
-					<input id="settings-border-radius" type="range" min="0" max="28" bind:value={theme.border_radius} />
+					<input id="settings-border-radius" type="range" min="0" max="28"
+						style="--fill:{(theme.border_radius / 28) * 100}%"
+						bind:value={theme.border_radius} />
 				</div>
 
 				<div class="form-group">

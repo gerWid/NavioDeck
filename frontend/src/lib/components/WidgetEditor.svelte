@@ -1410,6 +1410,7 @@
 			<div class="form-group">
 				<label for="widget-opacity">Deckkraft ({Math.round(parseFloat(widget.style?.opacity ?? '1') * 100)}%)</label>
 				<input id="widget-opacity" type="range" min="0" max="100"
+					style="--fill:{Math.round(parseFloat(widget.style?.opacity ?? '1') * 100)}%"
 					value={Math.round(parseFloat(widget.style?.opacity ?? '1') * 100)}
 					oninput={(e) => {
 						const pct = parseInt((e.target as HTMLInputElement).value);

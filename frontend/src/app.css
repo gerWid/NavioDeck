@@ -175,10 +175,13 @@ input:focus, select:focus, textarea:focus {
 
 /* Slider: schmale Spur ohne Box-Optik (die generische input-Regel mit Padding/
    Rahmen ließ die Leiste über die eigentliche Spur hinausragen), Stand wird
-   durch einen größeren runden Punkt markiert */
+   durch einen größeren runden Punkt markiert. Die Spur ist bis zum Punkt in
+   der Primärfarbe gefüllt — Chromium kennt kein Progress-Pseudo-Element,
+   daher ein harter Farbverlauf über --fill (inline von der Komponente gesetzt). */
 input[type="range"] {
 	-webkit-appearance: none;
 	appearance: none;
+	--track-bg: rgba(255, 255, 255, 0.15);
 	height: 20px;
 	padding: 0;
 	background: transparent;
@@ -189,7 +192,7 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-runnable-track {
 	height: 4px;
 	border-radius: 2px;
-	background: rgba(255, 255, 255, 0.15);
+	background: linear-gradient(to right, var(--primary) var(--fill, 0%), var(--track-bg) 0);
 }
 
 input[type="range"]::-webkit-slider-thumb {
@@ -206,7 +209,7 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-moz-range-track {
 	height: 4px;
 	border-radius: 2px;
-	background: rgba(255, 255, 255, 0.15);
+	background: linear-gradient(to right, var(--primary) var(--fill, 0%), var(--track-bg) 0);
 }
 
 input[type="range"]::-moz-range-thumb {
@@ -313,11 +316,8 @@ label, .label-text {
 	background: rgba(0, 0, 0, 0.04);
 	border-color: rgba(0, 0, 0, 0.12);
 }
-[data-theme="light"] input[type="range"]::-webkit-slider-runnable-track {
-	background: rgba(0, 0, 0, 0.15);
-}
-[data-theme="light"] input[type="range"]::-moz-range-track {
-	background: rgba(0, 0, 0, 0.15);
+[data-theme="light"] input[type="range"] {
+	--track-bg: rgba(0, 0, 0, 0.15);
 }
 [data-theme="light"] .panel-overlay {
 	background: rgba(0, 0, 0, 0.25);
