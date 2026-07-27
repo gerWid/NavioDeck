@@ -42,11 +42,17 @@
 		if (!confirm(`"${icon.name}" löschen?`)) return;
 		try {
 			await api.deleteIcon(icon.name);
-			icons = icons.filter((i) => i.name !== icon.name);
-			if (value === icon.url) onchange('');
 		} catch (err) {
-			console.error('Delete failed:', err);
+			const message = err instanceof Error ? err.message : String(err);
+			// A 404 means the file is already gone (e.g. deleted from another
+			// open item's icon picker) - treat that as success rather than failing.
+			if (!message.startsWith('404')) {
+				alert(`Icon konnte nicht gelöscht werden: ${message}`);
+				return;
+			}
 		}
+		icons = icons.filter((i) => i.name !== icon.name);
+		if (value === icon.url) onchange('');
 	}
 </script>
 
@@ -142,15 +148,11 @@
 		color: #fff;
 		font-size: 8px;
 		cursor: pointer;
-		display: none;
+		display: flex;
 		align-items: center;
 		justify-content: center;
 		padding: 0;
 		line-height: 1;
-	}
-
-	.icon-thumb:hover .del-btn {
-		display: flex;
 	}
 
 	.del-btn:hover {
