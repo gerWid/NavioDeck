@@ -9,15 +9,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "gridstack": "^12.6.0"
+    "gridstack": "^13.0.2"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.65.2",
-    "@sveltejs/vite-plugin-svelte": "^7.1.2",
-    "svelte": "^5.56.3",
+    "@sveltejs/kit": "^2.70.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "svelte": "^5.56.8",
     "typescript": "^6.0.3",
-    "vite": "^8.0.16"
+    "vite": "^8.2.1"
   },
   "overrides": {
     "cookie": "^0.7.2"
