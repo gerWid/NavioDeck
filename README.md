@@ -397,7 +397,7 @@ You can also use:
 
 ## Development
 
-Requirements: Node 22+, Go 1.23+
+Requirements: Node 24 LTS, Go 1.27.1+
 
 ```bash
 # Frontend (http://localhost:5173 — proxies API to :8080)
@@ -409,6 +409,10 @@ npm run dev
 cd backend
 go run . --data ../data --static ../frontend/dist
 ```
+
+TypeScript 7 is installed alongside the TypeScript 6 compatibility API required by
+Svelte tooling. Run `npm run check` for the complete Svelte component check and
+`npm run check:ts7` for the native TypeScript 7 CLI check.
 
 > Go is only needed for the backend. The Docker build compiles it inside the container, so Go does **not** need to be installed on the host to run the container.
 

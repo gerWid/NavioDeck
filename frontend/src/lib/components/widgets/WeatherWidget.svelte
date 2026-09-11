@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { api } from '$lib/api';
 	import type { Widget, WeatherData } from '$lib/types';
 
@@ -55,27 +54,31 @@
 		return 'extrem';
 	}
 
-	async function fetchWeather() {
-		loading = true;
-		error = '';
-		try {
-			weather = await api.getWeather(city, units, forecastDays);
-		} catch (e) {
-			error = e instanceof Error ? e.message : 'Fehler beim Laden';
-		} finally {
-			loading = false;
-		}
-	}
+	$effect(() => {
+		const requestCity = city;
+		const requestUnits = units;
+		const requestDays = forecastDays;
+		const controller = new AbortController();
 
-	onMount(() => {
+		async function fetchWeather() {
+			loading = true;
+			error = '';
+			try {
+				const data = await api.getWeather(requestCity, requestUnits, requestDays, controller.signal);
+				if (!controller.signal.aborted) weather = data;
+			} catch (e) {
+				if (!controller.signal.aborted) error = e instanceof Error ? e.message : 'Fehler beim Laden';
+			} finally {
+				if (!controller.signal.aborted) loading = false;
+			}
+		}
+
 		fetchWeather();
 		const interval = setInterval(fetchWeather, 30 * 60 * 1000);
-		return () => clearInterval(interval);
-	});
-
-	$effect(() => {
-		city; units; forecastDays;
-		fetchWeather();
+		return () => {
+			controller.abort();
+			clearInterval(interval);
+		};
 	});
 </script>
 

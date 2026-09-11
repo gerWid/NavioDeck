@@ -3,7 +3,9 @@ package providers
 import (
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"net/url"
+	"strings"
 	"sync"
 	"time"
 )
@@ -62,6 +64,10 @@ func init() {
 }
 
 func FetchWeather(city, units string, forecastDays int) (*WeatherData, error) {
+	city = strings.TrimSpace(city)
+	if units != "fahrenheit" {
+		units = "celsius"
+	}
 	if forecastDays < 1 {
 		forecastDays = 7
 	}
@@ -82,12 +88,6 @@ func FetchWeather(city, units string, forecastDays int) (*WeatherData, error) {
 		"https://geocoding-api.open-meteo.com/v1/search?name=%s&count=1&language=de&format=json",
 		url.QueryEscape(city),
 	)
-	resp, err := httpClient.Get(geoURL)
-	if err != nil {
-		return nil, fmt.Errorf("geocoding: %w", err)
-	}
-	defer resp.Body.Close()
-
 	var geo struct {
 		Results []struct {
 			Name    string  `json:"name"`
@@ -96,7 +96,10 @@ func FetchWeather(city, units string, forecastDays int) (*WeatherData, error) {
 			Lon     float64 `json:"longitude"`
 		} `json:"results"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&geo); err != nil || len(geo.Results) == 0 {
+	if err := fetchOpenMeteo(geoURL, &geo); err != nil {
+		return nil, fmt.Errorf("geocoding: %w", err)
+	}
+	if len(geo.Results) == 0 {
 		return nil, fmt.Errorf("city not found: %s", city)
 	}
 	loc := geo.Results[0]
@@ -114,14 +117,8 @@ func FetchWeather(city, units string, forecastDays int) (*WeatherData, error) {
 			"&temperature_unit=%s&wind_speed_unit=%s&timezone=auto&forecast_days=%d",
 		loc.Lat, loc.Lon, tempUnit, windUnit, forecastDays,
 	)
-	resp2, err := httpClient.Get(weatherURL)
-	if err != nil {
-		return nil, fmt.Errorf("weather fetch: %w", err)
-	}
-	defer resp2.Body.Close()
-
 	var raw struct {
-		Current struct {
+		Current *struct {
 			Temp          float64 `json:"temperature_2m"`
 			ApparentT     float64 `json:"apparent_temperature"`
 			Humidity      float64 `json:"relative_humidity_2m"`
@@ -150,8 +147,16 @@ func FetchWeather(city, units string, forecastDays int) (*WeatherData, error) {
 			WindDominant []float64 `json:"wind_direction_10m_dominant"`
 		} `json:"daily"`
 	}
-	if err := json.NewDecoder(resp2.Body).Decode(&raw); err != nil {
-		return nil, fmt.Errorf("parse weather: %w", err)
+	if err := fetchOpenMeteo(weatherURL, &raw); err != nil {
+		return nil, fmt.Errorf("weather fetch: %w", err)
+	}
+	if raw.Current == nil {
+		return nil, fmt.Errorf("weather fetch: Open-Meteo returned no current weather")
+	}
+	days := len(raw.Daily.Time)
+	if days == 0 || len(raw.Daily.WeatherCode) != days || len(raw.Daily.TempMax) != days ||
+		len(raw.Daily.TempMin) != days || len(raw.Daily.PrecipProb) != days {
+		return nil, fmt.Errorf("weather fetch: Open-Meteo returned an incomplete forecast")
 	}
 
 	code := int(raw.Current.WeatherCode)
@@ -225,6 +230,38 @@ func FetchWeather(city, units string, forecastDays int) (*WeatherData, error) {
 	cache.Unlock()
 
 	return data, nil
+}
+
+// Open-Meteo returns JSON error objects for invalid queries and rate limits.
+// Never turn these into zero-valued weather data or cache them as a success.
+func fetchOpenMeteo(endpoint string, target any) error {
+	resp, err := httpClient.Get(endpoint)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	var body json.RawMessage
+	decodeErr := json.NewDecoder(limitedBody(resp.Body)).Decode(&body)
+	var apiError struct {
+		Error  bool   `json:"error"`
+		Reason string `json:"reason"`
+	}
+	if decodeErr == nil {
+		if err := json.Unmarshal(body, &apiError); err != nil {
+			return fmt.Errorf("parse Open-Meteo response: %w", err)
+		}
+	}
+	if resp.StatusCode != http.StatusOK || apiError.Error {
+		if apiError.Reason != "" {
+			return fmt.Errorf("Open-Meteo HTTP %d: %s", resp.StatusCode, apiError.Reason)
+		}
+		return fmt.Errorf("Open-Meteo HTTP %d", resp.StatusCode)
+	}
+	if decodeErr != nil {
+		return fmt.Errorf("parse Open-Meteo response: %w", decodeErr)
+	}
+	return json.Unmarshal(body, target)
 }
 
 // formatTime extracts HH:MM from an ISO datetime string like "2024-01-15T07:30"

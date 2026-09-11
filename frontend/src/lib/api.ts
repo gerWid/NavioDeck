@@ -41,8 +41,8 @@ export const api = {
 	updateLayout: (items: Array<{ id: string; x: number; y: number; w: number; h: number }>) =>
 		request<void>('/api/widgets/layout', { method: 'PUT', body: JSON.stringify(items) }),
 
-	getWeather: (city: string, units = 'celsius', forecastDays = 7) =>
-		request<WeatherData>(`/api/weather?city=${encodeURIComponent(city)}&units=${units}&forecast_days=${forecastDays}`),
+	getWeather: (city: string, units = 'celsius', forecastDays = 7, signal?: AbortSignal) =>
+		request<WeatherData>(`/api/weather?city=${encodeURIComponent(city)}&units=${units}&forecast_days=${forecastDays}`, { signal }),
 
 	getWallpapers: () => request<Wallpaper[]>('/api/wallpapers'),
 	uploadWallpaper: async (file: File): Promise<Wallpaper> => {

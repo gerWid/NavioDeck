@@ -9,18 +9,17 @@ COPY frontend/ ./
 RUN npm run build
 
 # ── Stage 2: Build Backend ────────────────────────────────────────────────────
-FROM golang:1.26-alpine AS backend-builder
+FROM golang:1.27-alpine AS backend-builder
 WORKDIR /app/backend
 
-COPY backend/go.mod ./
+COPY backend/go.mod backend/go.sum ./
 RUN go mod download
 
 COPY backend/ ./
-RUN go mod tidy && \
-    CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o naviodeck .
+RUN CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o naviodeck .
 
 # ── Stage 3: Final Image ──────────────────────────────────────────────────────
-FROM alpine:3.22
+FROM alpine:3.24
 RUN apk --no-cache add ca-certificates tzdata su-exec
 
 WORKDIR /app

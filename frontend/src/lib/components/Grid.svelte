@@ -67,7 +67,7 @@
 			el.innerHTML = w.content ?? '';
 		};
 
-		grid = GridStack.init(
+		const initializedGrid = GridStack.init(
 			{
 				float: false,
 				cellHeight: 80,
@@ -81,6 +81,8 @@
 			},
 			gridEl
 		);
+		if (!initializedGrid) throw new Error('Dashboard grid could not be initialized');
+		grid = initializedGrid;
 
 		grid.on('change', (_: Event, items: any[]) => {
 			if (!dashboard.editMode) return;
