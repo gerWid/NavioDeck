@@ -3,7 +3,7 @@
 
 	let { widget }: { widget: Widget } = $props();
 
-	const items = $derived(widget.items ?? []);
+	const items = $derived((widget.items ?? []).filter((it) => !it.hidden));
 
 	const cfg       = $derived(widget.config ?? {});
 	const columns   = $derived(Number(cfg.columns) || 1);

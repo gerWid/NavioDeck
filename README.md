@@ -24,6 +24,7 @@ Built with **SvelteKit 5** (frontend) + **Go** (backend), shipped as a single Do
 - **Per-widget styling** — background, border, title colour, opacity, badge colours for news
 - **Per-item styling** — icon size, text size, font family, text alignment, colours
 - **Item reordering** — up/down arrows and direct position input (type a number to jump)
+- **Hide items** — temporarily hide services/bookmarks via the eye button instead of deleting them
 - **Password protection** — optional, configured in `data/config.yaml` (or `DASHBOARD_PASSWORD` env var)
 - **Mobile responsive** — widgets stack in their desktop visual order, panels open full-width
 
@@ -142,6 +143,7 @@ items:
     description: Docker UI
     size: medium             # small | medium (default) | large
     target: _blank           # link target (_blank default)
+    hidden: true             # hide on the dashboard without deleting (toggle via 👁 in the editor)
 ```
 
 **Per-item style fields** (all optional):

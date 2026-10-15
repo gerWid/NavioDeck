@@ -116,6 +116,12 @@
 		posInputs = (widget.items ?? []).map((_, i) => i + 1);
 	}
 
+	function toggleHidden(index: number) {
+		if (!widget.items) return;
+		widget.items[index].hidden = widget.items[index].hidden ? undefined : true;
+		widget.items = [...widget.items];
+	}
+
 	function moveItem(index: number, direction: -1 | 1) {
 		if (!widget.items) return;
 		const items = [...widget.items];
@@ -1113,7 +1119,7 @@
 					</div>
 
 					{#each widget.items ?? [] as item, i (itemKeys[i])}
-						<div class="item-editor" class:is-draft={isDraft[i]}>
+						<div class="item-editor" class:is-draft={isDraft[i]} class:is-hidden={item.hidden}>
 							<div class="item-header" onclick={() => toggle(i)} role="button" tabindex="0"
 								onkeydown={(e) => e.key === 'Enter' && toggle(i)}>
 								<span class="toggle-arrow">{expanded[i] ? '▾' : '▸'}</span>
@@ -1132,6 +1138,15 @@
 										onblur={() => moveItemTo(i, posInputs[i] - 1)}
 									/>
 									<button class="icon-btn-sm" onclick={(e) => { e.stopPropagation(); moveItem(i, 1); }} title="Nach unten">↓</button>
+									<button class="icon-btn-sm" class:off={item.hidden} onclick={(e) => { e.stopPropagation(); toggleHidden(i); }}
+										title={item.hidden ? 'Einblenden' : 'Ausblenden'}
+										aria-label={item.hidden ? 'Einblenden' : 'Ausblenden'}>
+										<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+											<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+											<circle cx="12" cy="12" r="3" />
+											{#if item.hidden}<line x1="3" y1="3" x2="21" y2="21" />{/if}
+										</svg>
+									</button>
 									<button class="icon-btn-sm danger" onclick={(e) => { e.stopPropagation(); removeItem(i); }} title="Löschen">✕</button>
 								</div>
 							</div>
@@ -1487,6 +1502,11 @@
 		border-color: rgba(129,140,248,0.35);
 	}
 
+	.item-editor.is-hidden .item-name-preview {
+		opacity: 0.45;
+		text-decoration: line-through;
+	}
+
 	.item-header {
 		display: flex;
 		align-items: center;
@@ -1543,6 +1563,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+	}
+
+	.icon-btn-sm.off {
+		color: var(--text-muted);
+		opacity: 0.6;
 	}
 
 	.icon-btn-sm.danger {

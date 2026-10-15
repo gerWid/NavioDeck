@@ -41,6 +41,7 @@ type WidgetItem struct {
 	Description string `yaml:"description,omitempty" json:"description,omitempty"`
 	Tag         string `yaml:"tag,omitempty"         json:"tag,omitempty"`
 	Target      string `yaml:"target,omitempty"      json:"target,omitempty"`
+	Hidden      bool   `yaml:"hidden,omitempty"      json:"hidden,omitempty"`
 	Size         string `yaml:"size,omitempty"           json:"size,omitempty"`
 	ItemWidth    int    `yaml:"item_width,omitempty"     json:"item_width,omitempty"`
 	ItemHeight   int    `yaml:"item_height,omitempty"    json:"item_height,omitempty"`

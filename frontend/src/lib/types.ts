@@ -24,6 +24,7 @@ export interface WidgetItem {
 	description?: string;
 	tag?: string;
 	target?: string;
+	hidden?: boolean;
 	size?: 'small' | 'medium' | 'large';
 	item_width?: number;
 	item_height?: number;
