@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { dashboard } from '$lib/stores/dashboard.svelte';
-	import type { Widget, WidgetType } from '$lib/types';
-	import { WIDGET_TEMPLATES, DEFAULT_SIZES } from '$lib/types';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
+	import type { Widget, WidgetType } from '#lib/types.ts';
+	import { WIDGET_TEMPLATES, DEFAULT_SIZES } from '#lib/types.ts';
 
 	function close() {
 		dashboard.addWidgetOpen = false;

@@ -2,8 +2,8 @@
 	import { onMount, onDestroy, tick } from 'svelte';
 	import { GridStack } from 'gridstack';
 	import 'gridstack/dist/gridstack.min.css';
-	import type { Widget } from '$lib/types';
-	import { dashboard } from '$lib/stores/dashboard.svelte';
+	import type { Widget } from '#lib/types.ts';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
 	import WidgetWrapper from './WidgetWrapper.svelte';
 	import { mount, unmount } from 'svelte';
 
@@ -69,7 +69,7 @@
 
 		const initializedGrid = GridStack.init(
 			{
-				float: false,
+				mode: 'top',
 				cellHeight: 80,
 				column: 12,
 				margin: 8,

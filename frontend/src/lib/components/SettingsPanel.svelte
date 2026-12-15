@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { dashboard } from '$lib/stores/dashboard.svelte';
-	import type { Theme } from '$lib/types';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
+	import type { Theme } from '#lib/types.ts';
 	import WallpaperPicker from './WallpaperPicker.svelte';
 
 	let theme = $state<Theme>(

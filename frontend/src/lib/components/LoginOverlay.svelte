@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { dashboard } from '$lib/stores/dashboard.svelte';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
 
 	let password = $state('');
 	let error    = $state('');

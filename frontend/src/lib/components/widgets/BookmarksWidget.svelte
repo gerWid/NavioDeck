@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Widget, WidgetItem } from '$lib/types';
+	import type { Widget, WidgetItem } from '#lib/types.ts';
 
 	let { widget }: { widget: Widget } = $props();
 

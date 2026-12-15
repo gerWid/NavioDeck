@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import type { Widget } from '$lib/types';
+	import type { Widget } from '#lib/types.ts';
 
 	let { widget }: { widget: Widget } = $props();
 

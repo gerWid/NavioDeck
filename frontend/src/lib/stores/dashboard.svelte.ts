@@ -1,5 +1,5 @@
-import { api, AuthError } from '$lib/api';
-import type { Dashboard, Theme, Widget } from '$lib/types';
+import { api, AuthError } from '#lib/api.ts';
+import type { Dashboard, Theme, Widget } from '#lib/types.ts';
 
 function createDashboardStore() {
 	let config = $state<Dashboard | null>(null);

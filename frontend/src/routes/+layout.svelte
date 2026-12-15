@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import { dashboard } from '$lib/stores/dashboard.svelte';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
 	import { onMount } from 'svelte';
 
 	let { children } = $props();

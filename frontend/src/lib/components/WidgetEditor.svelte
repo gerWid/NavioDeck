@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { dashboard } from '$lib/stores/dashboard.svelte';
-	import type { Widget, WidgetItem, WidgetStyle, FuelStation, SelectedStation, CalendarSource, RssSource } from '$lib/types';
-	import { api } from '$lib/api';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
+	import type { Widget, WidgetItem, WidgetStyle, FuelStation, SelectedStation, CalendarSource, RssSource } from '#lib/types.ts';
+	import { api } from '#lib/api.ts';
 	import CitySearch from './CitySearch.svelte';
 	import WallpaperPicker from './WallpaperPicker.svelte';
 	import IconPicker from './IconPicker.svelte';

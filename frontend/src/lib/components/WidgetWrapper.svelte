@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { dashboard } from '$lib/stores/dashboard.svelte';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
 	import ServicesWidget from './widgets/ServicesWidget.svelte';
 	import WeatherWidget from './widgets/WeatherWidget.svelte';
 	import ClockWidget from './widgets/ClockWidget.svelte';
@@ -10,7 +10,7 @@
 	import FuelWidget from './widgets/FuelWidget.svelte';
 	import CalendarWidget from './widgets/CalendarWidget.svelte';
 
-	import type { WidgetStyle } from '$lib/types';
+	import type { WidgetStyle } from '#lib/types.ts';
 
 	let { widgetId }: { widgetId: string } = $props();
 

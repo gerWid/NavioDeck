@@ -19,7 +19,7 @@ COPY backend/ ./
 RUN CGO_ENABLED=0 GOOS=linux go build -mod=readonly -ldflags="-s -w" -o naviodeck .
 
 # ── Stage 3: Final Image ──────────────────────────────────────────────────────
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache add ca-certificates tzdata su-exec
 
 WORKDIR /app

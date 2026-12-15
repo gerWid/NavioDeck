@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { api } from '$lib/api';
-	import type { Widget, GarbageData } from '$lib/types';
+	import { api } from '#lib/api.ts';
+	import type { Widget, GarbageData } from '#lib/types.ts';
 
 	let { widget }: { widget: Widget } = $props();
 

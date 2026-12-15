@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { api } from '$lib/api';
-	import type { Widget, WeatherData } from '$lib/types';
+	import { api } from '#lib/api.ts';
+	import type { Widget, WeatherData } from '#lib/types.ts';
 
 	let { widget }: { widget: Widget } = $props();
 

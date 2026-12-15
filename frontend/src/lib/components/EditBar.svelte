@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { dashboard } from '$lib/stores/dashboard.svelte';
+	import { dashboard } from '#lib/stores/dashboard.svelte.ts';
 
 	const modeOrder: ('dark' | 'light' | 'custom')[] = ['dark', 'light', 'custom'];
 	const modeIcon: Record<string, string>  = { dark: '🌙', light: '☀', custom: '🎨' };
